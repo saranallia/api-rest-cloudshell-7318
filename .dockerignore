@@ -1,0 +1,14 @@
+.git
+.github
+__pycache__/
+*.py[cod]
+.env
+venv/
+.venv/
+.pytest_cache/
+app_backup.py
+test_app_backup.py
+logs-pipeline-*.txt
+resposta-json-*.json
+resultados-lab-*.txt
+saidas-curl-*.txt
