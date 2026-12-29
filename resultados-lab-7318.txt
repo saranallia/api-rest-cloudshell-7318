@@ -1,0 +1,82 @@
+LAB 4.4 - CONTAINERIZACAO DA API
+Identificacao: 7318
+
+1. DOCKERFILE
+FROM python:3.12-slim
+
+WORKDIR /app
+
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+
+COPY requirements.txt .
+
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY app.py .
+
+RUN useradd --create-home appuser
+
+USER appuser
+
+EXPOSE 8080
+
+CMD ["python", "app.py"]
+
+2. DOCKERIGNORE
+.git
+.github
+__pycache__/
+*.py[cod]
+.env
+venv/
+.venv/
+.pytest_cache/
+app_backup.py
+test_app_backup.py
+logs-pipeline-*.txt
+resposta-json-*.json
+resultados-lab-*.txt
+saidas-curl-*.txt
+
+3. IMAGEM DOCKER
+IMAGE                ID             DISK USAGE   CONTENT SIZE   EXTRA
+api-rest-7318:7318   06bf58ed4cb8        204MB         49.2MB   U    
+
+4. CONTAINER EM EXECUCAO
+CONTAINER ID   IMAGE           COMMAND           CREATED          STATUS          PORTS                    NAMES
+7ee94a23417c   api-rest-7318   "python app.py"   14 minutes ago   Up 14 minutes   0.0.0.0:8080->8080/tcp   api-7318
+
+5. USUARIO DO CONTAINER
+appuser
+
+6. TESTE HEALTH
+HTTP: 200
+{"lab_id":"7318","status":"healthy"}
+
+
+7. HISTORICO DA IMAGEM
+IMAGE          CREATED          CREATED BY                                      SIZE      COMMENT
+06bf58ed4cb8   14 minutes ago   CMD ["python" "app.py"]                         0B        buildkit.dockerfile.v0
+<missing>      14 minutes ago   EXPOSE 8080/tcp                                 0B        buildkit.dockerfile.v0
+<missing>      14 minutes ago   USER appuser                                    0B        buildkit.dockerfile.v0
+<missing>      14 minutes ago   RUN /bin/sh -c useradd --create-home appuser…   69.6kB    buildkit.dockerfile.v0
+<missing>      14 minutes ago   COPY app.py . # buildkit                        12.3kB    buildkit.dockerfile.v0
+<missing>      18 minutes ago   RUN /bin/sh -c pip install --no-cache-dir -r…   20.8MB    buildkit.dockerfile.v0
+<missing>      18 minutes ago   COPY requirements.txt . # buildkit              12.3kB    buildkit.dockerfile.v0
+<missing>      18 minutes ago   ENV PYTHONUNBUFFERED=1                          0B        buildkit.dockerfile.v0
+<missing>      18 minutes ago   ENV PYTHONDONTWRITEBYTECODE=1                   0B        buildkit.dockerfile.v0
+<missing>      18 minutes ago   WORKDIR /app                                    8.19kB    buildkit.dockerfile.v0
+<missing>      10 days ago      CMD ["python3"]                                 0B        buildkit.dockerfile.v0
+<missing>      10 days ago      RUN /bin/sh -c set -eux;  for src in idle3 p…   16.4kB    buildkit.dockerfile.v0
+<missing>      10 days ago      RUN /bin/sh -c set -eux;   savedAptMark="$(a…   41.4MB    buildkit.dockerfile.v0
+<missing>      10 days ago      ENV PYTHON_SHA256=b5796915dc45ff745cfb4e990a…   0B        buildkit.dockerfile.v0
+<missing>      10 days ago      ENV PYTHON_VERSION=3.12.16                      0B        buildkit.dockerfile.v0
+<missing>      10 days ago      ENV GPG_KEY=7169605F62C751356D054A26A821E680…   0B        buildkit.dockerfile.v0
+<missing>      10 days ago      RUN /bin/sh -c set -eux;  apt-get update;  a…   4.79MB    buildkit.dockerfile.v0
+<missing>      10 days ago      ENV LANG=C.UTF-8                                0B        buildkit.dockerfile.v0
+<missing>      10 days ago      ENV PATH=/usr/local/bin:/usr/local/sbin:/usr…   0B        buildkit.dockerfile.v0
+<missing>      11 days ago      # debian.sh --arch 'amd64' out/ 'trixie' '@1…   88MB      debuerreotype 0.18
+
+8. CONFIGURACAO DO CONTAINER
+User=appuser Status=running
